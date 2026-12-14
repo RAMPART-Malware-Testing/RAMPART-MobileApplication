@@ -293,7 +293,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           style: TextStyle(fontFamily: 'Kanit', color: _hintColor),
         ),
         GestureDetector(
-          onTap: () => Get.back(),
+          onTap: () => Get.offAllNamed('/login'),
           child: Text(
             'เข้าสู่ระบบ',
             style: TextStyle(

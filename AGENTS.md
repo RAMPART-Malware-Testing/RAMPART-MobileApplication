@@ -225,18 +225,15 @@ Screen (StatefulWidget + setState) -> Service (Dio/HTTP) -> REST API
 
 ## Environment
 
-- API base URL: `http://10.212.51.8:8006` (`lib/core/config.dart:3`) — a ZeroTier VPN
-  address, reachable only while the device is on that network. **Plain HTTP, no TLS.**
-- `targetSdk` is 36. Two consequences the build config currently ignores:
-  - Cleartext HTTP is **blocked by default** from API 28 up. Reaching `http://…:8006` on a
-    release build needs `android:usesCleartextTraffic="true"` (or a scoped network security
-    config) in `android/app/src/main/AndroidManifest.xml`.
-  - `POST_NOTIFICATIONS` is **not declared** in the main manifest, so on Android 13+ local
-    notifications are silently dropped. `INTERNET` is likewise declared **only** in
-    `src/debug/` and `src/profile/` manifests — a release build has no network at all.
-- Build config gaps: release `buildTypes` has **no** `isMinifyEnabled` / `isShrinkResources`
-  and there is **no** ABI split configured (`android/app/build.gradle.kts:36-42`), so a
-  release APK ships all ABIs unshrunk. `android/gradle.properties:9` sets
+- API base URL: `https://rm-api.mon-kai.com` (`lib/core/config.dart:2`) — public HTTPS
+  host (Cloudflare), switched from the old ngrok tunnel on 2026-10-19. Plain-HTTP/TLS
+  concerns below no longer apply to the default endpoint.
+- `targetSdk` is 36. `android/app/src/main/AndroidManifest.xml` declares `INTERNET`,
+  `POST_NOTIFICATIONS`, and `android:usesCleartextTraffic="true"`, so release builds have
+  network access and Android 13+ notifications are not dropped.
+- Build config: release `buildTypes` sets `isMinifyEnabled` / `isShrinkResources` and signs
+  with the debug key (`android/app/build.gradle.kts:35-43`); per-ABI splitting comes from
+  `flutter build apk --release --split-per-abi`. `android/gradle.properties:9` sets
   `kotlin.incremental=false` (dev build speed only, not app perf).
 
 ## Verified status: what is real vs mocked
@@ -265,8 +262,9 @@ dropping data because it was guessed instead of read):
   (R11).
 - Live API on this dev box: `http://localhost:8006` (`{"success":true,"message":
   "RAMPART-API is running"}`); `POST /test/api/user` then `POST /test/api/token` mints a
-  credential-free access token for probing. `lib/core/config.dart` points at the ngrok
-  tunnel that forwards to that same server.
+  credential-free access token for probing. `lib/core/config.dart` points at
+  `https://rm-api.mon-kai.com`; whether that public host forwards to this dev box was not
+  verified — probe both before assuming they are the same backend.
 
 | Feature | Status | Evidence |
 |---|---|---|

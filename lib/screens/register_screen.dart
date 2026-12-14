@@ -329,7 +329,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       children: [
         Text('มีบัญชีอยู่แล้ว? ', style: TextStyle(fontFamily: 'Kanit', color: _hintColor)),
         GestureDetector(
-          onTap: () => Get.back(),
+          onTap: () => Get.offAllNamed('/login'),
           child: Text('เข้าสู่ระบบ', style: TextStyle(fontFamily: 'Kanit', color: _cyanColor, fontWeight: FontWeight.bold)),
         ),
       ],

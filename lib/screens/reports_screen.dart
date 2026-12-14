@@ -167,14 +167,31 @@ class _ReportsScreenState extends State<ReportsScreen> {
         _loading = false;
         _refreshing = false;
       });
-      Get.snackbar(
-        'ต้องเข้าสู่ระบบใหม่',
-        page.message.isNotEmpty ? page.message : 'บัญชีนี้ไม่มีอยู่แล้ว',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: AnalysisColors.failed.withValues(alpha: 0.9),
-        colorText: Colors.white,
-        margin: const EdgeInsets.all(16),
-        duration: const Duration(seconds: 4),
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'ต้องเข้าสู่ระบบใหม่',
+                style: TextStyle(
+                  fontFamily: 'Kanit',
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                page.message.isNotEmpty ? page.message : 'บัญชีนี้ไม่มีอยู่แล้ว',
+                style: const TextStyle(fontFamily: 'Kanit'),
+              ),
+            ],
+          ),
+          backgroundColor: AnalysisColors.failed.withValues(alpha: 0.9),
+          behavior: SnackBarBehavior.floating,
+          margin: const EdgeInsets.all(16),
+          duration: const Duration(seconds: 4),
+        ),
       );
       await SessionGuard.handleSessionDead();
       return;

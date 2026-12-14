@@ -6,8 +6,7 @@ import '../services/recaptcha_service.dart';
 class RecaptchaSheet extends StatefulWidget {
   const RecaptchaSheet({Key? key}) : super(key: key);
 
-  static const String _baseUrl =
-      'https://taneka-rarefied-regrettably.ngrok-free.dev/';
+  static const String _baseUrl = 'https://rm-api.mon-kai.com/';
 
   static const String _html = '''
 <!doctype html>
